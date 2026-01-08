@@ -1,0 +1,9 @@
+SELECT 
+    drug.medicinalproduct AS Medicine, 
+    react.reactionmeddrapt AS Side_Effect
+FROM "healthcare_db"."processed_data",
+UNNEST(results) AS t1(result),
+UNNEST(result.patient.drug) AS t2(drug),
+UNNEST(result.patient.reaction) AS t3(react)
+WHERE react.reactionmeddrapt = 'Headache'
+LIMIT 20;
